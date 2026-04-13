@@ -9,7 +9,6 @@ function Home() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    // If query is empty → just stop (no API call)
     if (!query) {
       setCountries([]);
       setError(null);
@@ -32,9 +31,7 @@ function Home() {
           setCountries([]);
           setError("No countries found.");
         })
-        .finally(() => {
-          setLoading(false);
-        });
+        .finally(() => setLoading(false));
     }, 400);
 
     return () => clearTimeout(timer);
@@ -44,19 +41,12 @@ function Home() {
     <div className="home">
       <SearchBar query={query} onQueryChange={setQuery} />
 
-      {/* Loading */}
-      {loading && (
-        <p className="home__status">Loading...</p>
-      )}
+      {loading && <p className="home__status">Loading...</p>}
 
-      {/* Error */}
       {error && (
-        <p className="home__status home__status--error">
-          {error}
-        </p>
+        <p className="home__status home__status--error">{error}</p>
       )}
 
-      {/* Country Cards */}
       {!loading && !error && countries.length > 0 && (
         <div className="cards-grid">
           {countries.map((country) => (
@@ -65,7 +55,6 @@ function Home() {
         </div>
       )}
 
-      {/* Placeholder */}
       {!loading && !error && !query && (
         <p className="home__status">
           Start searching to explore countries.
